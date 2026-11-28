@@ -50,7 +50,18 @@ async function copy(cut) {
 function paste(img) {
   if (!img) return;
   editor.setTool(select);
+  if (img.width > editor.width || img.height > editor.height) {
+    editor.transform(Math.max(img.width, editor.width), Math.max(img.height, editor.height));
+  }
   select.paste(img);
+}
+
+// scale = false — змінити розміри полотна, true — масштабувати зображення
+async function resize(scale) {
+  const { width: w, height: h } = editor;
+  const size = await sizeDialog.ask(scale ? "Масштабування зображення" : "Розміри полотна", w, h);
+  if (!size) return;
+  editor.transform(size.width, size.height, scale ? (ctx) => ctx.scale(size.width / w, size.height / h) : null);
 }
 
 async function exit() {
@@ -84,6 +95,14 @@ new Menu($("menubar"), [
     { label: "Збільшити", key: "Ctrl+=", action: () => editor.setZoom(editor.zoom * 2) },
     { label: "Зменшити", key: "Ctrl+-", action: () => editor.setZoom(editor.zoom / 2) },
     { label: "Реальний розмір", key: "Ctrl+0", action: () => editor.setZoom(1) },
+  ] },
+  { title: "Зображення", items: [
+    { label: "Розміри полотна…", action: () => resize(false) },
+    { label: "Масштабувати…", action: () => resize(true) },
+    null,
+    { label: "Відобразити по горизонталі", action: () => editor.flip(true) },
+    { label: "Відобразити по вертикалі", action: () => editor.flip(false) },
+    { label: "Повернути на 90°", action: () => editor.rotate() },
   ] },
   { title: "Довідка", items: [
     { label: "Про програму", action: () => alert("Растровий графічний редактор\nРГР з ООП, варіант 11\nІМ-51, Дзигман Іван") },

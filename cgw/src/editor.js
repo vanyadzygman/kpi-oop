@@ -1,4 +1,5 @@
 import { History } from "./history.js";
+import { createCanvas } from "./codec.js";
 
 // Редактор: растр (image-canvas), шар ескізів (overlay-canvas), масштаб, історія змін.
 // Події миші передаються поточному інструменту (патерн «Стратегія»)
@@ -102,6 +103,32 @@ export class Editor {
 
   clearOverlay() {
     this.octx.clearRect(0, 0, this.width, this.height);
+  }
+
+  // Нові розміри + перетворення координат (setup) для копіювання старого растру
+  transform(width, height, setup) {
+    this.tool.finish();
+    this.saveState();
+    const copy = createCanvas(this.width, this.height);
+    copy.getContext("2d").drawImage(this.canvas, 0, 0);
+    this.setSize(width, height);
+    this.ctx.fillStyle = this.palette.secondary;
+    this.ctx.fillRect(0, 0, width, height);
+    this.ctx.save();
+    setup?.(this.ctx);
+    this.ctx.drawImage(copy, 0, 0);
+    this.ctx.restore();
+  }
+
+  flip(horizontal) {
+    const { width: w, height: h } = this;
+    this.transform(w, h, (ctx) =>
+      horizontal ? ctx.setTransform(-1, 0, 0, 1, w, 0) : ctx.setTransform(1, 0, 0, -1, 0, h));
+  }
+
+  rotate() {
+    const { width: w, height: h } = this;
+    this.transform(h, w, (ctx) => ctx.setTransform(0, 1, -1, 0, h, 0)); // 90° за год. стрілкою
   }
 
   // ---------- миша ----------
