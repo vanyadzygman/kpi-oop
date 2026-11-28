@@ -75,6 +75,7 @@ export class Menu {
   }
 
   onKey(e) {
+    if (e.target.closest?.("textarea, input[type=number]")) return;
     const item = this.items.find((it) => it.key && this.matches(e, it.key));
     if (!item || item.native) return; // native: обробляє браузер (Ctrl+V -> подія paste)
     e.preventDefault();

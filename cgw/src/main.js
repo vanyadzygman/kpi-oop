@@ -115,6 +115,7 @@ new Toolbar($("toolbar"), editor, tools);
 
 // Ctrl+V: зображення з системного буфера приходить у події paste
 document.addEventListener("paste", async (e) => {
+  if (e.target.closest?.("textarea, input")) return;
   e.preventDefault();
   paste(await clipboard.fromEvent(e));
 });
