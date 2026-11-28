@@ -112,7 +112,7 @@ export class Editor {
   }
 
   clearOverlay() {
-    this.octx.clearRect(0, 0, this.widh, this.height);
+    this.octx.clearRect(0, 0, this.width, this.height);
   }
 
   transform(width, height, setup) {
