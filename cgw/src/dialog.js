@@ -1,4 +1,3 @@
-// Базовий модальний діалог на основі елемента <dialog>
 class Dialog {
   constructor(html) {
     this.el = document.createElement("dialog");
@@ -8,17 +7,17 @@ class Dialog {
     document.body.append(this.el);
   }
 
-  // Повертає value натиснутої кнопки ("" — скасування або Esc)
   show() {
     this.el.returnValue = "";
     this.el.showModal();
     return new Promise((resolve) => {
-      this.el.addEventListener("close", () => resolve(this.el.returnValue), { once: true });
+      this.el.addEventListener("close", () => resolve(this.el.returnValue), {
+        once: true,
+      });
     });
   }
 }
 
-// Діалог введення розмірів растру
 export class SizeDialog extends Dialog {
   constructor() {
     super(`<h3></h3>
@@ -36,7 +35,6 @@ export class SizeDialog extends Dialog {
   }
 }
 
-// Питання з відповіддю Так / Ні / Скасувати
 export class ConfirmDialog extends Dialog {
   constructor() {
     super(`<h3>Растровий редактор</h3><p></p>

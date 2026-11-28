@@ -1,4 +1,3 @@
-// Панель інструментів (Toolbar) з підказками (Tooltips)
 export class Toolbar {
   constructor(root, editor, tools) {
     this.buttons = new Map();
@@ -30,6 +29,7 @@ export class Toolbar {
   }
 
   update(active) {
-    for (const [tool, btn] of this.buttons) btn.classList.toggle("active", tool === active);
+    for (const [tool, btn] of this.buttons)
+      btn.classList.toggle("active", tool === active);
   }
 }

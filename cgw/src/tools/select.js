@@ -1,14 +1,14 @@
 import { Tool } from "./tool.js";
 
-// Прямокутне виділення. Виділений фрагмент можна перетягнути: тоді він стає «плаваючим»
-// (floating) — лежить на overlay, доки його не зафіксують у растрі (commit)
 export class SelectTool extends Tool {
   name = "Виділення";
   icon = '<rect x="3" y="4" width="14" height="12" stroke-dasharray="2 2"/>';
-  rect = null; // {x, y, w, h}
-  floating = null; // ImageData переміщуваного фрагмента
+  rect = null;
+  floating = null;
 
-  get selection() { return this.floating ? null : this.rect; }
+  get selection() {
+    return this.floating ? null : this.rect;
+  }
 
   onDown(p) {
     if (this.rect && this.contains(p)) {
@@ -38,11 +38,12 @@ export class SelectTool extends Tool {
     this.draw();
   }
 
-  // Прямокутник між двома точками, обрізаний межами растру
   area(a, b) {
     const { width, height } = this.editor;
-    const cx = (v) => Math.min(width, Math.max(0, v)), cy = (v) => Math.min(height, Math.max(0, v));
-    const x = cx(Math.min(a.x, b.x)), y = cy(Math.min(a.y, b.y));
+    const cx = (v) => Math.min(width, Math.max(0, v)),
+      cy = (v) => Math.min(height, Math.max(0, v));
+    const x = cx(Math.min(a.x, b.x)),
+      y = cy(Math.min(a.y, b.y));
     return { x, y, w: cx(Math.max(a.x, b.x)) - x, h: cy(Math.max(a.y, b.y)) - y };
   }
 
@@ -51,7 +52,6 @@ export class SelectTool extends Tool {
     return p.x >= r.x && p.y >= r.y && p.x < r.x + r.w && p.y < r.y + r.h;
   }
 
-  // Вирізати фрагмент з растру: на його місці залишається колір 2
   lift() {
     const { x, y, w, h } = this.rect;
     this.editor.saveState();
@@ -79,7 +79,6 @@ export class SelectTool extends Tool {
     this.ctx.fillRect(x, y, w, h);
   }
 
-  // ---------- команди меню "Правка" ----------
   copy() {
     if (this.floating) return this.floating;
     const r = this.rect;
@@ -109,9 +108,9 @@ export class SelectTool extends Tool {
     this.draw();
   }
 
-  // Рамка виділення (біла суцільна + чорна пунктирна — видно на будь-якому фоні)
   draw() {
-    const ctx = this.editor.octx, r = this.rect;
+    const ctx = this.editor.octx,
+      r = this.rect;
     this.editor.clearOverlay();
     this.editor.status.set("sel", r ? `${r.w} × ${r.h}` : "");
     if (!r) return;

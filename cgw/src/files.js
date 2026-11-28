@@ -1,7 +1,10 @@
 import { ImageCodec } from "./codec.js";
 
 const OPEN_TYPES = [
-  { description: "Зображення", accept: { "image/*": [".bmp", ".png", ".jpg", ".jpeg", ".gif", ".webp"] } },
+  {
+    description: "Зображення",
+    accept: { "image/*": [".bmp", ".png", ".jpg", ".jpeg", ".gif", ".webp"] },
+  },
 ];
 const SAVE_TYPES = [
   { description: "BMP, 24 біт", accept: { "image/bmp": [".bmp"] } },
@@ -10,27 +13,30 @@ const SAVE_TYPES = [
   { description: "WebP", accept: { "image/webp": [".webp"] } },
 ];
 
-// Операції меню "Файл". Стандартні вікна вибору файлу — File System Access API
-// (showOpenFilePicker / showSaveFilePicker), аналог GetOpenFileName / GetSaveFileName
 export class FileManager {
   constructor(editor, sizeDialog, confirmDialog) {
     this.editor = editor;
     this.sizeDialog = sizeDialog;
     this.confirmDialog = confirmDialog;
-    this.handle = null; // поточний файл — для "Записати"
+    this.handle = null;
   }
 
-  // true — можна продовжувати: зміни записано або від них відмовилися
   async confirmDiscard() {
     if (!this.editor.modified) return true;
-    const answer = await this.confirmDialog.ask(`Зберегти зміни у файлі «${this.editor.fileName}»?`);
+    const answer = await this.confirmDialog.ask(
+      `Зберегти зміни у файлі «${this.editor.fileName}»?`,
+    );
     if (answer === "yes") await this.save();
     return answer !== "";
   }
 
   async create() {
     if (!(await this.confirmDiscard())) return;
-    const size = await this.sizeDialog.ask("Новий растр", this.editor.width, this.editor.height);
+    const size = await this.sizeDialog.ask(
+      "Новий растр",
+      this.editor.width,
+      this.editor.height,
+    );
     if (!size) return;
     this.handle = null;
     this.editor.create(size.width, size.height);
@@ -52,7 +58,10 @@ export class FileManager {
   async saveAs() {
     let name = this.editor.fileName;
     if (!ImageCodec.canWrite(name)) name = name.replace(/\.[^.]*$/, "") + ".bmp";
-    const handle = await window.showSaveFilePicker({ suggestedName: name, types: SAVE_TYPES });
+    const handle = await window.showSaveFilePicker({
+      suggestedName: name,
+      types: SAVE_TYPES,
+    });
     await this.write(handle);
     this.handle = handle;
   }

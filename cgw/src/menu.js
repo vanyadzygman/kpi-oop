@@ -1,12 +1,10 @@
 const CODES = { "=": "Equal", "-": "Minus", Del: "Delete", Esc: "Escape" };
 
-// "Ctrl+Shift+S" -> фізична клавіша KeyS (працює за будь-якої розкладки)
 function keyCode(key) {
   if (CODES[key]) return CODES[key];
   return /^\d$/.test(key) ? "Digit" + key : "Key" + key;
 }
 
-// Головне меню: будується з опису, обробляє клацання та гарячі клавіші
 export class Menu {
   constructor(root, menus) {
     this.root = root;
@@ -53,7 +51,8 @@ export class Menu {
   }
 
   open(menu) {
-    for (const item of this.items) item.el.classList.toggle("disabled", !this.enabled(item));
+    for (const item of this.items)
+      item.el.classList.toggle("disabled", !this.enabled(item));
     menu.classList.add("open");
   }
 
@@ -65,7 +64,6 @@ export class Menu {
     return item.enabled ? item.enabled() : true;
   }
 
-  // Єдине місце обробки помилок; AbortError — користувач закрив діалог
   async run(item) {
     try {
       await item.action();
@@ -77,7 +75,7 @@ export class Menu {
   onKey(e) {
     if (e.target.closest?.("textarea, input[type=number]")) return;
     const item = this.items.find((it) => it.key && this.matches(e, it.key));
-    if (!item || item.native) return; // native: обробляє браузер (Ctrl+V -> подія paste)
+    if (!item || item.native) return;
     e.preventDefault();
     this.close();
     if (this.enabled(item)) this.run(item);
@@ -86,7 +84,11 @@ export class Menu {
   matches(e, key) {
     const parts = key.split("+");
     const main = parts.pop();
-    return e.code === keyCode(main) && !e.altKey &&
-      e.ctrlKey === parts.includes("Ctrl") && e.shiftKey === parts.includes("Shift");
+    return (
+      e.code === keyCode(main) &&
+      !e.altKey &&
+      e.ctrlKey === parts.includes("Ctrl") &&
+      e.shiftKey === parts.includes("Shift")
+    );
   }
 }

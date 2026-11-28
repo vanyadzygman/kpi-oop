@@ -1,4 +1,3 @@
-// Фільтр обробки зображення: отримує ImageData і повертає ImageData
 export class Filter {
   constructor(name) {
     this.name = name;
@@ -9,7 +8,6 @@ export class Filter {
   }
 }
 
-// Точковий фільтр: новий колір пікселя залежить лише від його старого кольору
 export class PixelFilter extends Filter {
   constructor(name, fn) {
     super(name);
@@ -17,7 +15,7 @@ export class PixelFilter extends Filter {
   }
 
   apply(img) {
-    const d = img.data; // Uint8ClampedArray сам обрізає значення до 0..255
+    const d = img.data;
     for (let i = 0; i < d.length; i += 4) {
       [d[i], d[i + 1], d[i + 2]] = this.fn(d[i], d[i + 1], d[i + 2]);
     }
@@ -25,7 +23,6 @@ export class PixelFilter extends Filter {
   }
 }
 
-// Згортка з ядром 3×3: новий колір — зважена сума кольорів сусідніх пікселів
 export class ConvolutionFilter extends Filter {
   constructor(name, kernel, divisor = 1) {
     super(name);
@@ -37,11 +34,14 @@ export class ConvolutionFilter extends Filter {
     const out = new ImageData(w, h);
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
-        let r = 0, g = 0, b = 0;
+        let r = 0,
+          g = 0,
+          b = 0;
         for (let j = 0; j < 9; j++) {
-          const sx = Math.min(w - 1, Math.max(0, x + (j % 3) - 1)); // на краях повторюємо
-          const sy = Math.min(h - 1, Math.max(0, y + Math.floor(j / 3) - 1)); // крайній піксель
-          const i = (sy * w + sx) * 4, k = this.kernel[j];
+          const sx = Math.min(w - 1, Math.max(0, x + (j % 3) - 1));
+          const sy = Math.min(h - 1, Math.max(0, y + Math.floor(j / 3) - 1));
+          const i = (sy * w + sx) * 4,
+            k = this.kernel[j];
           r += src[i] * k;
           g += src[i + 1] * k;
           b += src[i + 2] * k;

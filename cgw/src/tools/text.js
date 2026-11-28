@@ -1,8 +1,7 @@
 import { Tool } from "./tool.js";
 
-const LINE = 1.2; // міжрядковий інтервал
+const LINE = 1.2;
 
-// Текст: клацання відкриває поле введення; клацання поза ним — текст малюється у растрі
 export class TextTool extends Tool {
   name = "Текст";
   icon = '<path d="M4 6V3h12v3M10 3v14M7 17h6"/>';
@@ -19,7 +18,7 @@ export class TextTool extends Tool {
     const el = (this.input = document.createElement("textarea"));
     el.className = "text-prompt";
     Object.assign(el.style, {
-      left: p.x * zoom - 1 + "px", // -1: рамка поля
+      left: p.x * zoom - 1 + "px",
       top: p.y * zoom - 1 + "px",
       font: options.font(zoom),
       lineHeight: LINE,
@@ -29,7 +28,7 @@ export class TextTool extends Tool {
     el.addEventListener("keydown", (ev) => ev.key === "Escape" && this.reset());
     this.editor.sheet.append(el);
     this.fit();
-    el.focus();
+    setTimeout(() => el.focus());
   }
 
   fit() {
@@ -43,12 +42,15 @@ export class TextTool extends Tool {
     const text = this.input?.value;
     this.reset();
     if (!text?.trim()) return;
-    const ctx = this.ctx, lh = this.size * LINE;
+    const ctx = this.ctx,
+      lh = this.size * LINE;
     this.editor.saveState();
     ctx.font = this.font;
     ctx.fillStyle = this.fg;
     ctx.textBaseline = "middle";
-    text.split("\n").forEach((line, i) => ctx.fillText(line, this.pos.x, this.pos.y + i * lh + lh / 2));
+    text
+      .split("\n")
+      .forEach((line, i) => ctx.fillText(line, this.pos.x, this.pos.y + i * lh + lh / 2));
   }
 
   reset() {
