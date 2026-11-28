@@ -160,6 +160,11 @@ export class Editor {
     });
     o.addEventListener("pointerleave", () => this.status.set("pos", ""));
     o.addEventListener("contextmenu", (e) => e.preventDefault());
+    this.viewport.addEventListener("wheel", (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      this.setZoom(this.zoom * (e.deltaY < 0 ? 2 : 0.5));
+    }, { passive: false });
   }
 
   // Екранні координати -> координати пікселя растру
