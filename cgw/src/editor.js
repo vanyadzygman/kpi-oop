@@ -131,6 +131,14 @@ export class Editor {
     this.transform(h, w, (ctx) => ctx.setTransform(0, 1, -1, 0, h, 0)); // 90° за год. стрілкою
   }
 
+  // Фільтр застосовується до виділеної області або до всього растру
+  applyFilter(filter) {
+    this.tool.commit();
+    const r = this.tool.selection ?? { x: 0, y: 0, w: this.width, h: this.height };
+    this.saveState();
+    this.ctx.putImageData(filter.apply(this.ctx.getImageData(r.x, r.y, r.w, r.h)), r.x, r.y);
+  }
+
   // ---------- миша ----------
   bindPointer() {
     const o = this.overlay;

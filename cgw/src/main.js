@@ -5,6 +5,7 @@ import { Toolbar } from "./toolbar.js";
 import { SizeDialog, ConfirmDialog } from "./dialog.js";
 import { FileManager } from "./files.js";
 import { Clipboard } from "./clipboard.js";
+import { FILTERS } from "./filters.js";
 import { SelectTool } from "./tools/select.js";
 import { PencilTool, BrushTool, SprayTool, EraserTool, PointTool } from "./tools/paint.js";
 import { FillTool, PickerTool } from "./tools/fill.js";
@@ -104,6 +105,7 @@ new Menu($("menubar"), [
     { label: "Відобразити по вертикалі", action: () => editor.flip(false) },
     { label: "Повернути на 90°", action: () => editor.rotate() },
   ] },
+  { title: "Фільтри", items: FILTERS.map((f) => f && { label: f.name, action: () => editor.applyFilter(f) }) },
   { title: "Довідка", items: [
     { label: "Про програму", action: () => alert("Растровий графічний редактор\nРГР з ООП, варіант 11\nІМ-51, Дзигман Іван") },
   ] },
