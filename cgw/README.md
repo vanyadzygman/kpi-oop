@@ -26,6 +26,28 @@
   масштабування, віддзеркалення, поворот, фільтри (сірий, негатив, сепія, яскравість, контраст, розмиття,
   різкість, контури, тиснення).
 
+## Структура модулів (`src/`)
+
+| Модуль            | Класи                                                                               |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| `main.js`         | точка входу: створення об'єктів, опис меню                                          |
+| `editor.js`       | `Editor` — растр, шар ескізів, миша, масштаб, історія                               |
+| `history.js`      | `History` — стеки Undo/Redo                                                         |
+| `panels.js`       | `Options`, `Palette`, `StatusBar`                                                   |
+| `menu.js`         | `Menu` — меню та гарячі клавіші                                                     |
+| `toolbar.js`      | `Toolbar` — кнопки інструментів і підказки                                          |
+| `dialog.js`       | `Dialog` → `SizeDialog`, `ConfirmDialog`                                            |
+| `files.js`        | `FileManager` — операції меню «Файл»                                                |
+| `codec.js`        | `ImageCodec` — декодування, кодування BMP/PNG/JPEG/WebP                             |
+| `clipboard.js`    | `Clipboard` — буфер обміну                                                          |
+| `filters.js`      | `Filter` → `PixelFilter`, `ConvolutionFilter`                                       |
+| `tools/tool.js`   | `Tool` — базовий клас інструментів                                                  |
+| `tools/paint.js`  | `PencilTool` → `EraserTool`, `BrushTool`, `SprayTool`; `PointTool`                  |
+| `tools/shapes.js` | `ShapeTool` → `LineTool`, `RectTool`, `RoundRectTool`, `EllipseTool`, `PolygonTool` |
+| `tools/fill.js`   | `FillTool`, `PickerTool`                                                            |
+| `tools/text.js`   | `TextTool`                                                                          |
+| `tools/select.js` | `SelectTool`                                                                        |
+
 ### Author:
 
 - **name**: Ivan Dzyhman;
